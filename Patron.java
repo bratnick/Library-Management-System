@@ -6,14 +6,12 @@ public class Patron {
     private String patronId;
     private String patronName;
     private HashMap<String, List<BookHistory>> borrowedHistory;
-    private int totalFine;
 
     public Patron(String patronName) {
         patronId = "P"+patronIdIndex;
         this.patronName = patronName;
         this.borrowedHistory = new HashMap<>();
         patronIdIndex++;
-        totalFine = 0;
     }
 
     public String getPatronName() {
@@ -33,15 +31,12 @@ public class Patron {
     }
 
     public int getTotalFine() {
+        int totalFine = 0;
         for (List<BookHistory> histories : borrowedHistory.values()) {
             for (BookHistory history : histories) {
                 totalFine += history.getFine();
             }
         }
         return totalFine;
-    }
-
-    public void AddFine(int bookId, int fine) {
-        this.fineTillDate += fine;
     }
 }

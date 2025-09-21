@@ -10,6 +10,28 @@ public class Main {
         libraryManagementSystem.addPatron(new Patron("Ravi"));
         libraryManagementSystem.addPatron(new Patron("Raj"));
 
+        //getting available books
+        libraryManagementSystem.getAvailableBooks();
 
+        //getting borrowed books
+        libraryManagementSystem.getBorrowedBooks();
+
+        //borrowing a book
+        libraryManagementSystem.borrowBook("P1", "B1");
+
+        //getting available books
+        libraryManagementSystem.getAvailableBooks();
+
+        //getting borrowed books
+        libraryManagementSystem.getBorrowedBooks();
+
+        //returning the book
+        libraryManagementSystem.returnBook("P1", "B1");
+
+        //getting available books
+        libraryManagementSystem.getAvailableBooks();
+
+        //getting borrowed books
+        libraryManagementSystem.getBorrowedBooks();
     }
 }

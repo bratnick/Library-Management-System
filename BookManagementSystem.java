@@ -2,29 +2,30 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BookManagementSystem {
-    private List<Book> availableBooks;
-    private List<Book> borrowedBooks;
+    private List<Book> books;
     BookManagementSystem(){
-        availableBooks = new ArrayList<>();
-        borrowedBooks = new ArrayList<>();
+        books = new ArrayList<>();
     }
 
     public void addBook(Book book){
-        this.availableBooks.add(book);
+        this.books.add(book);
         System.out.println("Book added to library!");
     }
 
     public void RemoveBook(Book book){
-        //question - if the book to be removed is already borrowed, do we return an error message?
-//        books.removeIf(b -> b.getTitle().equals(book.getTitle()));
+        if (book.isBorrowed()){
+            System.out.println("The book is already borrowed and thus cannot be removed from the system");
+            return;
+        }
+        books.removeIf(b -> b.getTitle().equals(book.getTitle()));
         System.out.println("Book removed from library!");
     }
 
     public List<Book> GetAvailableBooks(){
-        return availableBooks;
+        return books.stream().filter(b -> !b.isBorrowed()).toList();
     }
 
     public List<Book> GetBorrowedBooks(){
-        return borrowedBooks;
+        return books.stream().filter(b -> b.isBorrowed()).toList();
     }
 }
